@@ -90,8 +90,8 @@ export function LedgerTable({ result, unitMode }: LedgerTableProps) {
   };
 
   return (
-    <section className="rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
-      <div className="flex flex-col gap-3 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+    <section className="card-elevated overflow-hidden rounded-2xl">
+      <div className="flex flex-col gap-3 bg-gradient-to-r from-[#F8FAFF] via-white to-[#ECFDF5]/60 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
         <button
           type="button"
           onClick={() => setExpanded((v) => !v)}

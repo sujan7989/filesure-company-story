@@ -23,14 +23,14 @@ export function Header({
   isCustomDataset,
 }: HeaderProps) {
   return (
-    <header className="sticky top-0 z-30 border-b border-[#E2E8F0] bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/85">
+    <header className="sticky top-0 z-30 border-b border-[#D5DFEC] bg-white/95 shadow-[0_1px_6px_rgba(11,37,69,0.05)] backdrop-blur supports-[backdrop-filter]:bg-white/88">
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
         {/* Brand Wordmark */}
         <div className="flex items-center gap-3">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#0B2545] text-white shadow-xs">
+          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#0B2545] via-[#1D4ED8] to-[#0EA5E9] text-white shadow-sm ring-1 ring-white/20">
             <svg
-              width="18"
-              height="18"
+              width="19"
+              height="19"
               viewBox="0 0 24 24"
               fill="none"
               xmlns="http://www.w3.org/2000/svg"
@@ -44,19 +44,18 @@ export function Header({
               />
               <path
                 d="M8.5 11.5H15.5M8.5 15.5H12.5"
-                stroke="#93C5FD"
+                stroke="#BAE6FD"
                 strokeWidth="1.9"
                 strokeLinecap="round"
               />
-              <circle cx="15.5" cy="15.5" r="1.5" fill="#34D399" />
+              <circle cx="15.5" cy="15.5" r="1.7" fill="#34D399" />
             </svg>
           </div>
-          <div className="flex items-baseline gap-2">
-            <span className="text-[15px] font-bold tracking-tight text-[#0B2545]">
+          <div className="flex items-center gap-2.5">
+            <span className="text-[16px] font-bold tracking-tight text-[#0B2545]">
               FileSure
             </span>
-            <span className="hidden h-3.5 w-px bg-[#CBD5E1] sm:inline-block" aria-hidden="true" />
-            <span className="hidden text-xs font-medium text-[#64748B] sm:inline-block">
+            <span className="hidden rounded-full bg-[#EFF6FF] px-2.5 py-0.5 text-[11px] font-semibold text-[#1D4ED8] ring-1 ring-[#BFDBFE] sm:inline-block">
               Company Story
             </span>
           </div>
@@ -66,7 +65,7 @@ export function Header({
         <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
           {/* Unit toggle */}
           <div
-            className="inline-flex items-center rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-0.5 text-xs"
+            className="inline-flex items-center rounded-lg border border-[#CBD5E1] bg-[#F1F5F9] p-0.5 text-xs"
             role="group"
             aria-label="Currency display unit"
           >
@@ -79,10 +78,10 @@ export function Header({
                 key={opt.key}
                 type="button"
                 onClick={() => onUnitModeChange(opt.key)}
-                className={`rounded-md px-2.5 py-1 font-medium transition-colors cursor-pointer ${
+                className={`rounded-md px-2.5 py-1 font-semibold transition-all cursor-pointer ${
                   unitMode === opt.key
-                    ? 'bg-white text-[#0B2545] shadow-xs ring-1 ring-[#E2E8F0]'
-                    : 'text-[#64748B] hover:text-[#0F172A]'
+                    ? 'bg-white text-[#1D4ED8] shadow-xs ring-1 ring-[#BFDBFE]'
+                    : 'text-[#475569] hover:text-[#0F172A]'
                 }`}
               >
                 {opt.label}
@@ -93,17 +92,17 @@ export function Header({
           {/* Data interpretation mode toggle */}
           {hasUnitAnomaly && (
             <div
-              className="inline-flex items-center rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-0.5 text-xs"
+              className="inline-flex items-center rounded-lg border border-[#CBD5E1] bg-[#F1F5F9] p-0.5 text-xs"
               role="group"
               aria-label="Data interpretation mode"
             >
               <button
                 type="button"
                 onClick={() => onDataViewModeChange('normalized')}
-                className={`rounded-md px-2.5 py-1 font-medium transition-colors cursor-pointer ${
+                className={`rounded-md px-2.5 py-1 font-semibold transition-all cursor-pointer ${
                   dataViewMode === 'normalized'
-                    ? 'bg-[#0B2545] text-white shadow-xs'
-                    : 'text-[#64748B] hover:text-[#0F172A]'
+                    ? 'bg-gradient-to-r from-[#0B2545] to-[#1D4ED8] text-white shadow-xs'
+                    : 'text-[#475569] hover:text-[#0F172A]'
                 }`}
                 title="Applies heuristic unit correction for flagged anomalies (recommended)"
               >
@@ -112,10 +111,10 @@ export function Header({
               <button
                 type="button"
                 onClick={() => onDataViewModeChange('as_filed')}
-                className={`rounded-md px-2.5 py-1 font-medium transition-colors cursor-pointer ${
+                className={`rounded-md px-2.5 py-1 font-semibold transition-all cursor-pointer ${
                   dataViewMode === 'as_filed'
-                    ? 'bg-[#B45309] text-white shadow-xs'
-                    : 'text-[#64748B] hover:text-[#0F172A]'
+                    ? 'bg-gradient-to-r from-[#B45309] to-[#D97706] text-white shadow-xs'
+                    : 'text-[#475569] hover:text-[#0F172A]'
                 }`}
                 title="Displays literal figures strictly as stated in the raw JSON filing"
               >
@@ -128,10 +127,10 @@ export function Header({
             <button
               type="button"
               onClick={onResetDefault}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-white px-2.5 py-1.5 text-xs font-medium text-[#334155] transition-colors hover:bg-[#F8FAFC] cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#CBD5E1] bg-white px-2.5 py-1.5 text-xs font-semibold text-[#334155] transition-colors hover:bg-[#F8FAFC] cursor-pointer"
               title="Return to Tarangini Packaging sample"
             >
-              <RefreshCw className="h-3.5 w-3.5" />
+              <RefreshCw className="h-3.5 w-3.5 text-[#1D4ED8]" />
               <span className="hidden md:inline">Reset sample</span>
             </button>
           )}
@@ -139,7 +138,7 @@ export function Header({
           <button
             type="button"
             onClick={onOpenInputDrawer}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[#0B2545]/15 bg-[#0B2545] px-3 py-1.5 text-xs font-medium text-white shadow-xs transition-colors hover:bg-[#133863] cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-[#1D4ED8] to-[#0284C7] px-3.5 py-1.5 text-xs font-semibold text-white shadow-sm transition-all hover:from-[#1E40AF] hover:to-[#0369A1] cursor-pointer"
           >
             <FileJson2 className="h-3.5 w-3.5" />
             <span>Load JSON</span>

@@ -5,6 +5,7 @@ import {
   ArrowRight,
   CheckCircle2,
   Info,
+  ShieldCheck,
 } from 'lucide-react';
 import type { AuditIssue, AuditResolution } from '../lib/pipeline/types';
 
@@ -20,33 +21,37 @@ function severityMeta(severity: AuditIssue['severity']) {
       return {
         label: 'High Priority',
         icon: AlertCircle,
-        border: 'border-[#FECACA]',
-        badge: 'bg-[#FEF2F2] text-[#991B1B] border-[#FECACA]',
-        iconColor: 'text-[#B91C1C]',
+        cardBorder: 'border-[#FCA5A5] border-l-4 border-l-[#DC2626]',
+        headerBg: 'bg-gradient-to-r from-[#FEF2F2] to-white',
+        badge: 'bg-[#DC2626] text-white',
+        iconBg: 'bg-[#FEE2E2] text-[#B91C1C]',
       };
     case 'warning':
       return {
         label: 'Data Gap',
         icon: AlertTriangle,
-        border: 'border-[#FDE68A]',
-        badge: 'bg-[#FFFBEB] text-[#92400E] border-[#FDE68A]',
-        iconColor: 'text-[#B45309]',
+        cardBorder: 'border-[#FCD34D] border-l-4 border-l-[#D97706]',
+        headerBg: 'bg-gradient-to-r from-[#FFFBEB] to-white',
+        badge: 'bg-[#D97706] text-white',
+        iconBg: 'bg-[#FEF3C7] text-[#B45309]',
       };
     case 'resolved':
       return {
         label: 'Auto-Handled',
         icon: CheckCircle2,
-        border: 'border-[#A7F3D0]',
-        badge: 'bg-[#ECFDF5] text-[#065F46] border-[#A7F3D0]',
-        iconColor: 'text-[#047857]',
+        cardBorder: 'border-[#6EE7B7] border-l-4 border-l-[#059669]',
+        headerBg: 'bg-gradient-to-r from-[#ECFDF5] to-white',
+        badge: 'bg-[#059669] text-white',
+        iconBg: 'bg-[#D1FAE5] text-[#047857]',
       };
     default:
       return {
         label: 'Audit Note',
         icon: Info,
-        border: 'border-[#E2E8F0]',
-        badge: 'bg-[#F1F5F9] text-[#334155] border-[#CBD5E1]',
-        iconColor: 'text-[#475569]',
+        cardBorder: 'border-[#BFDBFE] border-l-4 border-l-[#2563EB]',
+        headerBg: 'bg-gradient-to-r from-[#EFF6FF] to-white',
+        badge: 'bg-[#2563EB] text-white',
+        iconBg: 'bg-[#DBEAFE] text-[#1D4ED8]',
       };
   }
 }
@@ -58,10 +63,10 @@ export function AuditTrailSection({ issues }: AuditTrailSectionProps) {
     return (
       <section
         id="audit-trail"
-        className="rounded-xl border border-[#A7F3D0] bg-[#ECFDF5]/60 p-5"
+        className="rounded-2xl border border-[#6EE7B7] bg-gradient-to-r from-[#ECFDF5] to-[#F0FDFA] p-5 shadow-xs"
       >
-        <div className="flex items-center gap-2.5 text-sm font-medium text-[#065F46]">
-          <CheckCircle2 className="h-5 w-5 text-[#047857]" />
+        <div className="flex items-center gap-2.5 text-sm font-semibold text-[#065F46]">
+          <ShieldCheck className="h-5 w-5 text-[#059669]" />
           <span>No data quality issues, duplicates, or chronology conflicts detected.</span>
         </div>
       </section>
@@ -80,33 +85,33 @@ export function AuditTrailSection({ issues }: AuditTrailSectionProps) {
   return (
     <section
       id="audit-trail"
-      className="scroll-mt-20 rounded-xl border border-[#E2E8F0] bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.03)] sm:p-6"
+      className="card-elevated scroll-mt-20 overflow-hidden rounded-2xl"
     >
-      <div className="flex flex-col gap-3 border-b border-[#E2E8F0] pb-4 lg:flex-row lg:items-center lg:justify-between">
+      <div className="flex flex-col gap-3 border-b border-[#DDE4EE] bg-gradient-to-r from-[#FFFBEB] via-white to-[#EFF6FF] px-5 py-4 lg:flex-row lg:items-center lg:justify-between sm:px-6">
         <div>
-          <h2 className="text-base font-semibold text-[#0B2545]">
+          <h2 className="text-base font-bold text-[#0B2545]">
             Data Problems Found & How We Handled Them
           </h2>
-          <p className="mt-0.5 text-xs text-[#64748B]">
-            Every anomaly, duplicate, revision, date mismatch, and missing filing surfaced transparently for review.
+          <p className="mt-0.5 text-xs text-[#475569]">
+            Every anomaly, duplicate, revision, date mismatch, and missing filing surfaced transparently.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-1.5 text-xs">
           {([
-            { key: 'all', label: `All (${counts.all})` },
-            { key: 'needs_review', label: `Needs review (${counts.needs_review})` },
-            { key: 'auto_handled', label: `Auto-handled (${counts.auto_handled})` },
-            { key: 'missing_gap', label: `Missing gaps (${counts.missing_gap})` },
+            { key: 'all', label: `All (${counts.all})`, active: 'bg-[#0B2545] text-white border-[#0B2545]' },
+            { key: 'needs_review', label: `Review (${counts.needs_review})`, active: 'bg-[#DC2626] text-white border-[#DC2626]' },
+            { key: 'auto_handled', label: `Handled (${counts.auto_handled})`, active: 'bg-[#059669] text-white border-[#059669]' },
+            { key: 'missing_gap', label: `Gaps (${counts.missing_gap})`, active: 'bg-[#D97706] text-white border-[#D97706]' },
           ] as const).map((tab) => (
             <button
               key={tab.key}
               type="button"
               onClick={() => setFilter(tab.key)}
-              className={`rounded-lg border px-2.5 py-1 font-medium transition-colors cursor-pointer ${
+              className={`rounded-full border px-3 py-1 font-semibold transition-all cursor-pointer ${
                 filter === tab.key
-                  ? 'border-[#0B2545] bg-[#0B2545] text-white'
-                  : 'border-[#E2E8F0] bg-[#F8FAFC] text-[#475569] hover:border-[#CBD5E1] hover:text-[#0F172A]'
+                  ? tab.active
+                  : 'border-[#CBD5E1] bg-white text-[#334155] hover:border-[#94A3B8]'
               }`}
             >
               {tab.label}
@@ -115,7 +120,7 @@ export function AuditTrailSection({ issues }: AuditTrailSectionProps) {
         </div>
       </div>
 
-      <div className="mt-4 grid grid-cols-1 gap-3.5 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 p-5 lg:grid-cols-2 sm:p-6">
         {visible.map((issue) => {
           const meta = severityMeta(issue.severity);
           const Icon = meta.icon;
@@ -123,66 +128,74 @@ export function AuditTrailSection({ issues }: AuditTrailSectionProps) {
           return (
             <article
               key={issue.id}
-              className={`flex flex-col rounded-xl border ${meta.border} bg-[#FFFFFF] p-4`}
+              className={`flex flex-col overflow-hidden rounded-xl border ${meta.cardBorder} bg-white shadow-xs`}
             >
-              <div className="flex items-start justify-between gap-2">
+              <div className={`flex items-start justify-between gap-2 px-4 py-3 ${meta.headerBg}`}>
                 <div className="flex items-start gap-2.5">
-                  <Icon className={`mt-0.5 h-4 w-4 shrink-0 ${meta.iconColor}`} />
-                  <h3 className="text-[13.5px] font-semibold leading-snug text-[#0F172A]">
+                  <span className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md ${meta.iconBg}`}>
+                    <Icon className="h-3.5 w-3.5" />
+                  </span>
+                  <h3 className="text-[13.5px] font-bold leading-snug text-[#0F172A]">
                     {issue.title}
                   </h3>
                 </div>
                 <span
-                  className={`shrink-0 rounded-full border px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide ${meta.badge}`}
+                  className={`shrink-0 rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide ${meta.badge}`}
                 >
                   {meta.label}
                 </span>
               </div>
 
-              {issue.filingIds.length > 0 && (
-                <div className="mt-2 flex flex-wrap items-center gap-1.5 pl-6">
-                  {issue.filingIds.map((fid) => (
-                    <span
-                      key={fid}
-                      className="rounded border border-[#E2E8F0] bg-[#F8FAFC] px-1.5 py-0.5 font-mono text-[10px] font-medium text-[#334155]"
-                    >
-                      {fid}
-                    </span>
-                  ))}
-                  {issue.financialYear && (
-                    <span className="text-[10px] font-medium text-[#64748B]">
-                      · FY {issue.financialYear}
-                    </span>
-                  )}
-                </div>
-              )}
+              <div className="flex flex-1 flex-col px-4 pb-4 pt-1">
+                {issue.filingIds.length > 0 && (
+                  <div className="mb-2 flex flex-wrap items-center gap-1.5">
+                    {issue.filingIds.map((fid) => (
+                      <span
+                        key={fid}
+                        className="rounded-md bg-[#0B2545]/6 px-1.5 py-0.5 font-mono text-[10.5px] font-semibold text-[#0B2545] ring-1 ring-[#CBD5E1]"
+                      >
+                        {fid}
+                      </span>
+                    ))}
+                    {issue.financialYear && (
+                      <span className="text-[11px] font-semibold text-[#64748B]">
+                        · FY {issue.financialYear}
+                      </span>
+                    )}
+                  </div>
+                )}
 
-              <p className="mt-2.5 pl-6 text-xs leading-relaxed text-[#475569]">
-                {issue.summary}
-              </p>
+                <p className="text-xs leading-relaxed text-[#334155]">
+                  {issue.summary}
+                </p>
 
-              {(issue.beforeValue || issue.afterValue) && (
-                <div className="mt-2.5 ml-6 flex flex-wrap items-center gap-2 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-2 font-mono text-[11px] text-[#334155]">
-                  {issue.beforeValue && (
-                    <span className="text-[#64748B]">{issue.beforeValue}</span>
-                  )}
-                  {issue.beforeValue && issue.afterValue && (
-                    <ArrowRight className="h-3 w-3 shrink-0 text-[#94A3B8]" />
-                  )}
-                  {issue.afterValue && (
-                    <span className="font-semibold text-[#0B2545]">{issue.afterValue}</span>
-                  )}
-                </div>
-              )}
+                {(issue.beforeValue || issue.afterValue) && (
+                  <div className="mt-3 flex flex-wrap items-center gap-2 rounded-lg border border-[#CBD5E1] bg-[#F8FAFC] px-3 py-2 font-mono text-[11px]">
+                    {issue.beforeValue && (
+                      <span className="rounded bg-[#E2E8F0] px-1.5 py-0.5 text-[#475569]">
+                        {issue.beforeValue}
+                      </span>
+                    )}
+                    {issue.beforeValue && issue.afterValue && (
+                      <ArrowRight className="h-3.5 w-3.5 shrink-0 text-[#2563EB]" />
+                    )}
+                    {issue.afterValue && (
+                      <span className="rounded bg-[#DBEAFE] px-1.5 py-0.5 font-bold text-[#1E3A8A]">
+                        {issue.afterValue}
+                      </span>
+                    )}
+                  </div>
+                )}
 
-              <div className="mt-3 space-y-1.5 border-t border-[#F1F5F9] pt-2.5 pl-6 text-[11.5px] leading-relaxed">
-                <div>
-                  <span className="font-semibold text-[#334155]">How we handled it: </span>
-                  <span className="text-[#475569]">{issue.whatWeDid}</span>
-                </div>
-                <div>
-                  <span className="font-semibold text-[#334155]">Verify: </span>
-                  <span className="text-[#64748B]">{issue.recommendation}</span>
+                <div className="mt-3 space-y-1.5 border-t border-[#F1F5F9] pt-2.5 text-[11.5px] leading-relaxed">
+                  <div>
+                    <span className="font-bold text-[#0B2545]">How we handled it: </span>
+                    <span className="text-[#334155]">{issue.whatWeDid}</span>
+                  </div>
+                  <div>
+                    <span className="font-bold text-[#475569]">Verify: </span>
+                    <span className="text-[#64748B]">{issue.recommendation}</span>
+                  </div>
                 </div>
               </div>
             </article>

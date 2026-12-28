@@ -84,6 +84,7 @@ export function App() {
               disclaimerNote={result.disclaimerNote}
               metrics={activeMetrics}
               narrative={activeNarrative}
+              financialYears={result.financialYears}
               unitMode={unitMode}
               dataViewMode={effectiveViewMode}
               onJumpToAudit={handleJumpToAudit}
